@@ -2,8 +2,6 @@
 
 <!-- cspell:words aoes uamswp -->
 
-Written against v1.1.0.
-
 The plugin ships the batches below, one class per file under `fad/`. Each reads the posts of one post type, or the terms of one taxonomy, and processes one of them per item. The fields they read and write are Advanced Custom Fields (ACF) fields on the Find-a-Doc content types, so ACF has to be active on the site.
 
 **Warning:** every batch writes to the site's content and none can be undone from the Batches screen. Take a backup before running one on a site that matters.
