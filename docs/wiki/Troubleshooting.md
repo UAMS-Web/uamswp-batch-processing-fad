@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Written against v1.1.0.
-
 - [There is no Batches menu](#there-is-no-batches-menu)
 - [A batch screen says `Batch not found.`](#a-batch-screen-says-batch-not-found)
 - [A batch I wrote is not on the Batches screen](#a-batch-i-wrote-is-not-on-the-batches-screen)

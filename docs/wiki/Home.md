@@ -2,8 +2,6 @@
 
 <!-- cspell:words UAMSWP -->
 
-Written against v1.1.0.
-
 UAMSWP Batch Processing is a WordPress admin plugin that runs a list of work items one at a time from the browser, with a progress bar, and resumes where it stopped. It is a modified version of [WP Batch Processing](https://github.com/gdarko/wp-batch-processing), and it ships the batches the Find-a-Doc site uses to build and maintain its condition, treatment, provider, location and area-of-expertise content.
 
 This wiki covers running batches, writing a new one, and the reference for the batches and hooks. The [README](https://github.com/UAMS-Web/uamswp-batch-processing-fad#readme) keeps the overview, installation and development notes.

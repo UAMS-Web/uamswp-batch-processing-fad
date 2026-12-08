@@ -1,7 +1,5 @@
 # Running a batch
 
-Written against v1.1.0.
-
 At the end of this page you will have run a batch from start to finish in the WordPress admin, stopped it part way, and resumed it.
 
 **Note:** the Batches screen and every batch action need the `manage_options` capability, which on a standard site means an Administrator.

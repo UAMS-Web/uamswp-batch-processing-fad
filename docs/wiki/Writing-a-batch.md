@@ -1,7 +1,5 @@
 # Writing a batch
 
-Written against v1.1.0.
-
 A batch is a class that extends `WP_Batch`. It fills a queue of `WP_Batch_Item` objects in `setup()`, handles one item at a time in `process()`, and is registered with `WP_Batch_Processor` so it appears on the Batches screen. The batches under `fad/` in the repository are working examples.
 
 ## Steps

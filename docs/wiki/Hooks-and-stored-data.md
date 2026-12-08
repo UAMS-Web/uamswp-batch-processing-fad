@@ -1,7 +1,5 @@
 # Hooks and stored data
 
-Written against v1.1.0.
-
 The plugin loads only in the WordPress admin: on the front end its main file returns before loading anything. The action and filters below are the ways to extend it, and the options are where it records progress.
 
 ## Action
