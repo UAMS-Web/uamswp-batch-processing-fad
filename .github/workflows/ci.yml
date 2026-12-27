@@ -56,7 +56,9 @@ jobs:
     # plugin only when the pin moves. v0.28.1 declares every input passed below.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate-paths: includes fad uamswp-batch-processing.php
       mutate-ignore-paths: includes fad
       floor-lint: true
