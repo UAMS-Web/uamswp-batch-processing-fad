@@ -7,11 +7,11 @@ name: CI
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
-# carry a copy that drifts. The call runs on Linux only, switches on the two jobs only a
+# carry a copy that drifts. The call switches on the two jobs only a
 # plugin runs (`floor-lint`, `download-archive`) and `guard`, which fails on a tracked file named
 # like a secret or a data export, runs mutation testing and the `mutate-ignore`
 # audit over `includes`, `fad` and the plugin file (`mutate-paths`, `mutate-ignore-paths`), and
-# runs the plugin's unit suite as `composer test:unit`. A pull request or a push mutates only the
+# runs the plugin's unit suite as `composer test:unit` on Linux, Windows and macOS. A pull request or a push mutates only the
 # changed files under `mutate-paths`; a `workflow_dispatch` mutates everything `composer mutate` covers.
 # `phpcs` stays off: this plugin has no PHPCS configuration. The chain's own header lists
 # every input and its default; pass only inputs the pinned tag declares.
@@ -56,7 +56,12 @@ jobs:
     # plugin only when the pin moves. v0.28.1 declares every input passed below.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
     with:
+      # The unit tests run on Linux, Windows and macOS, every other job on Linux only
+      # (UAMS-Web/uams-claude-skills#1387). `linux-only: false` would say the same, but until
+      # UAMS-Web/uams-ci-workflows#266 ships it also runs the mutation annotation check on Windows,
+      # which refuses the annotations this plugin has at the end of a line.
       linux-only: true
+      all-platform-jobs: pest
       mutate-paths: includes fad uamswp-batch-processing.php
       mutate-ignore-paths: includes fad
       floor-lint: true
