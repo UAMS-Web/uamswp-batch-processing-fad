@@ -8,7 +8,8 @@ name: CI
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
 # carry a copy that drifts. The call runs on Linux only, switches on the two jobs only a
-# plugin runs (`floor-lint`, `download-archive`), runs mutation testing and the `mutate-ignore`
+# plugin runs (`floor-lint`, `download-archive`) and `guard`, which fails on a tracked file named
+# like a secret or a data export, runs mutation testing and the `mutate-ignore`
 # audit over `includes`, `fad` and the plugin file (`mutate-paths`, `mutate-ignore-paths`), and
 # runs the plugin's unit suite as `composer test:unit`. A pull request or a push mutates only the
 # changed files under `mutate-paths`; a `workflow_dispatch` mutates everything `composer mutate` covers.
@@ -62,6 +63,7 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      guard: true
       pest-command: composer test:unit
 
   # The batch screen's runner, assets/processor.js. Its tests use Node's own test runner and no
