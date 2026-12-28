@@ -1,27 +1,24 @@
 name: CI
 
-# RUN_REMOTE_CI: budget kill-switch.
-# GitHub Actions minutes bill at the organization level, one pool shared by
-# every UAMS-Web repository, and only private repositories consume them. This
-# repository is public, so its runs cost no minutes, and remote CI is its whole
-# gate: there is no local CI runner. The call, the `JS tests` job and the `CI`
-# job below are gated on `if: vars.RUN_REMOTE_CI != 'false'`, left from when the
-# repository was private: with the variable set to `false` they report `skipped`,
-# which proves nothing. Leave it unset.
+# This repository is public, so its GitHub Actions runs cost no minutes, and remote CI is its
+# whole gate: there is no local CI runner. No job here is switched off by a repository
+# variable: GitHub counts a skipped required check as satisfied, so a switched-off `CI` would
+# let a pull request merge with no job having run.
 #
 # The lint and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`, called by the
 # `checks` job. One definition serves every UAMS-Web repository, so this plugin does not
-# carry a copy that drifts. The call runs on Linux only, switches on the two jobs only a
-# plugin runs (`floor-lint`, `download-archive`), runs mutation testing and the `mutate-ignore`
+# carry a copy that drifts. The call switches on the two jobs only a
+# plugin runs (`floor-lint`, `download-archive`) and `guard`, which fails on a tracked file named
+# like a secret or a data export, runs mutation testing and the `mutate-ignore`
 # audit over `includes`, `fad` and the plugin file (`mutate-paths`, `mutate-ignore-paths`), and
-# runs the plugin's unit suite as `composer test:unit`. A pull request or a push mutates only the
+# runs the plugin's unit suite as `composer test:unit` on Linux, Windows and macOS. A pull request or a push mutates only the
 # changed files under `mutate-paths`; a `workflow_dispatch` mutates everything `composer mutate` covers.
 # `phpcs` stays off: this plugin has no PHPCS configuration. The chain's own header lists
 # every input and its default; pass only inputs the pinned tag declares.
 #
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
 # pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the
-# call and the `JS tests` job, runs `if: always()` while the switch is on, and fails unless
+# call and the `JS tests` job, runs `if: always()`, and fails unless
 # each of them reports `success`: a `skipped` or `cancelled` one fails it. The call ends in a `Chain result` job
 # that needs every job in the chain, so `checks` is `success` only when each of them
 # succeeded. Adding a plain job here means adding it to the `needs:` list of `CI`; the
@@ -38,9 +35,7 @@ on:
     branches: [master]
   # The full mutation pass, weekly (Mondays 07:23 UTC), on the default branch. A scheduled run
   # mutates everything `composer mutate` covers, under the chain's `mutate-full-timeout-minutes`
-  # (default 180); a pull request or a push keeps the 45-minute cap on changed files. The call
-  # is gated on `RUN_REMOTE_CI` like every other event, so with the switch off a scheduled run
-  # reports `skipped`.
+  # (default 180); a pull request or a push keeps the 45-minute cap on changed files.
   schedule:
     - cron: '23 7 * * 1'
   workflow_dispatch:
@@ -57,27 +52,29 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: vars.RUN_REMOTE_CI != 'false'
     # Pinned to a release tag, never a branch or a commit, so a change to the chain reaches this
     # plugin only when the pin moves. v0.28.1 declares every input passed below.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
     with:
+      # The unit tests run on Linux, Windows and macOS, every other job on Linux only
+      # (UAMS-Web/uams-claude-skills#1387). `linux-only: false` would say the same, but until
+      # UAMS-Web/uams-ci-workflows#266 ships it also runs the mutation annotation check on Windows,
+      # which refuses the annotations this plugin has at the end of a line.
       linux-only: true
+      all-platform-jobs: pest
       mutate-paths: includes fad uamswp-batch-processing.php
       mutate-ignore-paths: includes fad
       floor-lint: true
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      guard: true
       pest-command: composer test:unit
 
   # The batch screen's runner, assets/processor.js. Its tests use Node's own test runner and no
   # packages, so the job installs nothing; the runner image's Node is enough (18 or later).
   js:
     name: JS tests
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: vars.RUN_REMOTE_CI != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -93,8 +90,7 @@ jobs:
   ci:
     name: CI
     needs: [checks, js]
-    # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
-    if: always() && vars.RUN_REMOTE_CI != 'false'
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
