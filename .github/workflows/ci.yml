@@ -53,13 +53,11 @@ jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
     # Pinned to a release tag, never a branch or a commit, so a change to the chain reaches this
-    # plugin only when the pin moves. v0.28.1 declares every input passed below.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.2
+    # plugin only when the pin moves. v0.41.0 declares every input passed below.
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.41.0
     with:
       # The unit tests run on Linux, Windows and macOS, every other job on Linux only
-      # (UAMS-Web/uams-claude-skills#1387). `linux-only: false` would say the same, but until
-      # UAMS-Web/uams-ci-workflows#266 ships it also runs the mutation annotation check on Windows,
-      # which refuses the annotations this plugin has at the end of a line.
+      # (UAMS-Web/uams-claude-skills#1387).
       linux-only: true
       all-platform-jobs: pest
       mutate-paths: includes fad uamswp-batch-processing.php
