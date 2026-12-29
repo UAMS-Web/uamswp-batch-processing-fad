@@ -31,6 +31,7 @@
             "Composer\\Config::disableProcessTimeout",
             "pest tests/Unit/AdminTest.php tests/Unit/AjaxHandlerTest.php tests/Unit/BatchItemTest.php tests/Unit/BatchProcessorTest.php tests/Unit/BatchTest.php tests/Unit/BpHelperTest.php tests/Unit/ListTableTest.php tests/Unit/LoadTimeTest.php tests/Unit/SingletonTest.php tests/Unit/Fad/AoesBatchTest.php tests/Unit/Fad/ContentBatchesTest.php tests/Unit/Fad/FilterBatchTest.php tests/Unit/Fad/LoadTimeTest.php tests/Unit/Fad/NrcCacheBatchTest.php tests/Unit/Fad/OffsetBatchesTest.php tests/Unit/Fad/RegionBatchesTest.php tests/Unit/Fad/SyncBatchesTest.php tests/Unit/Fad/TermBatchesTest.php --mutate --covered-only --path=includes,fad,uamswp-batch-processing.php"
         ],
+        "test:mutation-instrument": "@php .claude/skills/pcov-setup/scripts/check-mutation-instrument.php --arg=tests/Unit/AdminTest.php --arg=tests/Unit/AjaxHandlerTest.php --arg=tests/Unit/BatchItemTest.php --arg=tests/Unit/BatchProcessorTest.php --arg=tests/Unit/BatchTest.php --arg=tests/Unit/BpHelperTest.php --arg=tests/Unit/ListTableTest.php --arg=tests/Unit/LoadTimeTest.php --arg=tests/Unit/SingletonTest.php --arg=tests/Unit/Fad/AoesBatchTest.php --arg=tests/Unit/Fad/ContentBatchesTest.php --arg=tests/Unit/Fad/FilterBatchTest.php --arg=tests/Unit/Fad/LoadTimeTest.php --arg=tests/Unit/Fad/NrcCacheBatchTest.php --arg=tests/Unit/Fad/OffsetBatchesTest.php --arg=tests/Unit/Fad/RegionBatchesTest.php --arg=tests/Unit/Fad/SyncBatchesTest.php --arg=tests/Unit/Fad/TermBatchesTest.php",
         "stan": "phpstan analyse --no-progress --memory-limit=2G",
         "refactor": "rector",
         "refactor:sweep": "rector --clear-cache --config=rector-sweep.php",
@@ -43,6 +44,7 @@
         "test": "Run the test suite.",
         "test:unit": "Run the Pest suite that needs no WordPress and no database.",
         "mutate": "Mutate includes/, fad/ and the plugin file against the Unit tests that cover them (named, because the Unit bootstrap loads Patchwork and a directory scan fails).",
+        "test:mutation-instrument": "Check that a mutant child can run the test files composer mutate names; the CI mutation job runs this first.",
         "stan": "Run PHPStan at the level phpstan.neon.dist sets.",
         "refactor": "Apply the gating Rector profile.",
         "refactor:sweep": "Apply the sweep Rector profile; review the diff.",

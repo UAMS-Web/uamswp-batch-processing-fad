@@ -161,5 +161,17 @@ if (class_exists('WP_Batch')) {
     }
 
     // Registers the batch as the file loads, before any test; tests/Unit/Fad/LoadTimeTest.php pins the hook, its priority and its argument count.
-    add_action('wp_batch_processing_init', 'provider_region_batch_processing_init', 15, 1); // @pest-mutate-ignore: DecrementInteger, IncrementInteger, RemoveFunctionCall
+    // owner: @joshdaugherty, review: 2027-01-26
+    add_action( // @pest-mutate-ignore: RemoveFunctionCall
+        'wp_batch_processing_init',
+        'provider_region_batch_processing_init',
+        // The priority, pinned by the same fresh-process test as the call.
+        // owner: @joshdaugherty, review: 2027-01-26
+        // @pest-mutate-ignore: DecrementInteger, IncrementInteger
+        15,
+        // The accepted argument count, pinned by the same test.
+        // owner: @joshdaugherty, review: 2027-01-26
+        // @pest-mutate-ignore: DecrementInteger, IncrementInteger
+        1
+    );
 }

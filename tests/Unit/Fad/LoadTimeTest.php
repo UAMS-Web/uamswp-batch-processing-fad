@@ -49,7 +49,9 @@ function fad_base_classes(): string
 
 dataset('fad files', function () {
     foreach (glob(dirname(__DIR__, 3).'/fad/class-*.php') ?: throw new RuntimeException('No batch files found under fad/.') as $path) {
-        $found = preg_match("/add_action\(\s*'wp_batch_processing_init',\s*'(\w+)',\s*15,\s*1\s*\);/", (string) file_get_contents($path), $matches);
+        // Comments between the arguments hold the annotations, so they are removed before the call is matched.
+        $source = (string) preg_replace('~//[^\n]*~', '', (string) file_get_contents($path));
+        $found = preg_match("/add_action\(\s*'wp_batch_processing_init',\s*'(\w+)',\s*15,\s*1\s*\);/", $source, $matches);
         if ($found !== 1) {
             throw new RuntimeException($path.' does not register its init function.');
         }
